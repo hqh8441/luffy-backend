@@ -199,3 +199,8 @@ LOGGING = {
         },
     }
 }
+# drf配置
+REST_FRAMEWORK = {
+    # 自定义异常处理
+    'EXCEPTION_HANDLER': 'backend.utils.CommonExcetion.common_exception_handler'
+}
