@@ -1,7 +1,17 @@
-from django.http.response import JsonResponse
-from rest_framework.decorators import action
 from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from django_redis import get_redis_connection
+from utils.CommonLogger import logger
+# 对日志调用
 
-class TestView(APIView):
-    def get(self, request):
-        return JsonResponse({"name": "hqh", "age": 23})
+# Create your views here.
+class HomeAPIView(APIView):
+    def get(self,request):
+        """测试代码，测试完成以后将来可以删除"""
+        # 测试日志功能
+        # logger.error("error信息")
+        # logger.info("info信息")
+        redis = get_redis_connection("sms_code")
+        brother = redis.lrange("brother", 0, -1)
+        return Response(brother, status.HTTP_200_OK)
