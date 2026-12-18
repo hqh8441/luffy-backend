@@ -89,9 +89,23 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DATABASES = {
+    # 'default': {
+    #     'ENGINE': 'django.db.backends.sqlite3',
+    #     'NAME': BASE_DIR / 'db.sqlite3',
+    # }
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # 'ENGINE': 'django.db.backends.mysql',
+        'ENGINE': 'dj_db_conn_pool.backends.mysql',
+        'NAME': 'luffycity',
+        'PORT': 3306,
+        'HOST': '127.0.0.1',
+        'USER': 'luffycity_user',
+        'PASSWORD': 'luffycity',
+        'CHARSET': 'utf8mb4',
+        'POOL_OPTIONS' : {      # 连接池的配置信息
+            'POOL_SIZE': 10,    # 连接池默认创建的链接对象的数量
+            'MAX_OVERFLOW': 10  # 连接池默认创建的链接对象的最大数量
+        }
     }
 }
 
