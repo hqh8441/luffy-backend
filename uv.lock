@@ -25,6 +25,7 @@ dependencies = [
     { name = "django" },
     { name = "django-cors-headers" },
     { name = "django-db-connection-pool" },
+    { name = "django-redis" },
     { name = "django-rest-framework" },
     { name = "djangorestframework-stubs" },
     { name = "pymysql" },
@@ -36,6 +37,7 @@ requires-dist = [
     { name = "django", specifier = ">=6.1.4" },
     { name = "django-cors-headers", specifier = ">=4.9.0" },
     { name = "django-db-connection-pool", specifier = ">=1.2.6" },
+    { name = "django-redis", specifier = ">=7.0.0" },
     { name = "django-rest-framework", specifier = ">=0.1.0" },
     { name = "djangorestframework-stubs", specifier = ">=3.18.2" },
     { name = "pymysql", specifier = ">=1.2.4" },
@@ -239,6 +241,20 @@ wheels = [
 ]
 
 [[package]]
+name = "django-redis"
+version = "7.0.0"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+dependencies = [
+    { name = "django" },
+    { name = "redis" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/fb/78/203a0cdc0f1c083a5407d01f77b58099a120bb8a5a04562f56a9bb341314/django_redis-7.0.0.tar.gz", hash = "sha256:e48491c862f4350b0747ceb1016700686fb93c4f4e0fb9c490fe6c6658ffd933" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/7e/9f/09cdb9a1eebe8533b02a7694ca787acfc1e4d93b5b6175ff99366d4e6d64/django_redis-7.0.0-py3-none-any.whl", hash = "sha256:4b23aa6e0cd0937bb1242e9a463809e6004de3ca2150f34e986306bb6220d688" },
+]
+
+[[package]]
 name = "django-rest-framework"
 version = "0.1.0"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
@@ -317,6 +333,15 @@ source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
 sdist = { url = "https://mirrors.aliyun.com/pypi/packages/c8/69/808dc3d9bcc7d2841cdc2909b978c64eb1c450b7cd7b42d5907f7de7567d/pymysql-1.2.4.tar.gz", hash = "sha256:491558165b8e11f3644c5f9cfb30cc9c9111ffd54e53d3aa91b9a0a20be2294f" }
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/a3/60/acffa1e7261fdc68fadf6f196b66058e03dcb3df239f2c0acbfd11165845/pymysql-1.2.4-py3-none-any.whl", hash = "sha256:e169bed906168fffd0088925f45b3df024c2775c6fd128da0df773d47c458840" },
+]
+
+[[package]]
+name = "redis"
+version = "8.2.1"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/82/98/b959e0b1c336b3057d1e7b647dc4a11915be1b52314ee00ca85bde731f33/redis-8.2.1.tar.gz", hash = "sha256:5006c60d5f9d2e907cd8e6c6c86353cac4e98373a3325f12bbfca8d160c5f9c7" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/e4/ac/32e3a507056214c5432fd1912784d1ba69330b0eef434873531c5b467994/redis-8.2.1-py3-none-any.whl", hash = "sha256:950fa56fe0e16d12f82ab793875f7516dcb3d0d42151accbdfed5a8775c971b1" },
 ]
 
 [[package]]
