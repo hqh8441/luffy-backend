@@ -1,9 +1,10 @@
 from django.urls import path
-from .views import HomeAPIView
-from rest_framework.routers import DefaultRouter
-routers = DefaultRouter()
+from .views import (
+    NavHeaderListAPIView,
+    NavFooterListAPIView
+)
+
 urlpatterns = [
-    path('test/', HomeAPIView.as_view(), name='test'),
+    path('nav/headers', NavHeaderListAPIView.as_view(), name='nav-headers'),
+    path('nav/footers', NavFooterListAPIView.as_view(), name='nav-footers'),
 ]
-# routers.register(r'test', TestView, basename='test')
-# urlpatterns += routers.urls
